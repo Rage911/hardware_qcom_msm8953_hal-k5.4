@@ -707,6 +707,11 @@ unsigned int GetUBwcSize(int width, int height, int format, unsigned int aligned
     case HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS:
     case HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS_UBWC:
       size = VENUS_BUFFER_SIZE(COLOR_FMT_NV12_UBWC, width, height);
+      // The MSM8953 Venus firmware asks for a slightly larger NV12 UBWC output
+      // frame than the formula gives (VP9: +24 bytes, e.g. 3342360 instead of
+      // 3342336 for 1080x1920), and the decoder rounds that up to 4K. Keep one
+      // 4K page of slack so decoder output buffers allocated here fit.
+      size += SIZE_4K;
       break;
     case HAL_PIXEL_FORMAT_YCbCr_420_TP10_UBWC:
       size = VENUS_BUFFER_SIZE(COLOR_FMT_NV12_BPP10_UBWC, width, height);
