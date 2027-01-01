@@ -300,8 +300,9 @@ void Allocator::GetIonHeapInfo(gralloc1_producer_usage_t prod_usage,
     heap_id |= ION_HEAP(ION_CAMERA_HEAP_ID);
   }
 
-  if (prod_usage & GRALLOC1_PRODUCER_USAGE_PRIVATE_ADSP_HEAP ||
-      prod_usage & GRALLOC1_PRODUCER_USAGE_SENSOR_DIRECT_DATA) {
+  // MSM8953 has no ADSP heap, and its sensors HAL no direct channels: buffers
+  // for SENSOR_DIRECT_DATA are only touched by the CPU, take system memory.
+  if (prod_usage & GRALLOC1_PRODUCER_USAGE_PRIVATE_ADSP_HEAP) {
     heap_id |= ION_HEAP(ION_ADSP_HEAP_ID);
   }
 
