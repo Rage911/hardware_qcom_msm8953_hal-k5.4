@@ -321,7 +321,8 @@ unsigned int GetSize(const BufferInfo &info, unsigned int alignedw,
       break;
     case HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS:
     case HAL_PIXEL_FORMAT_NV12_ENCODEABLE:
-      size = VENUS_BUFFER_SIZE(COLOR_FMT_NV12, width, height);
+      // The VP9 decoder asks for 24 bytes more than the frame (see GetUBwcSize).
+      size = VENUS_BUFFER_SIZE(COLOR_FMT_NV12, width, height) + SIZE_4K;
       break;
     case HAL_PIXEL_FORMAT_YCrCb_420_SP_VENUS:
       size = VENUS_BUFFER_SIZE(COLOR_FMT_NV21, width, height);
